@@ -130,4 +130,5 @@ class ChatResponse(BaseModel):
     """Response from AI assistant back to frontend."""
     reply: str
     extracted_complaint: Optional[ComplaintCreate] = None
+    saved_complaint: Optional[ComplaintResponse]
     action: str = Field(default="none", description="none | create | update | extract")

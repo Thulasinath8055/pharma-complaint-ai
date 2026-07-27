@@ -10,8 +10,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.db.base import engine, Base
 
-# Import the complaint router
 from app.api.endpoints import complaints
+from app.api.endpoints import chat      # NEW
+from app.api.endpoints import upload    # NEW
 
 
 @asynccontextmanager
@@ -44,13 +45,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 # === REGISTER ROUTERS ===
-# Include the complaints router
-# The prefix is already set in the router itself
 app.include_router(complaints.router)
+app.include_router(chat.router)        # NEW
+app.include_router(upload.router)      # NEW
 
-# Health check
+
 @app.get("/health", tags=["Health"])
 async def health_check():
     return {"status": "healthy", "app": settings.app_name}

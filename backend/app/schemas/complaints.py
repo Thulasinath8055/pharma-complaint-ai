@@ -131,4 +131,6 @@ class ChatResponse(BaseModel):
     reply: str
     extracted_complaint: Optional[ComplaintCreate] = None
     saved_complaint: Optional[ComplaintResponse]
+    updated_complaint: Optional[ComplaintResponse] = None
+    complaint_id: Optional[int] = None
     action: str = Field(default="none", description="none | create | update | extract")

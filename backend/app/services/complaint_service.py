@@ -97,6 +97,19 @@ async def update_complaint(
     
     # Convert to dict, excluding fields that weren't explicitly set
     update_dict = update_data.model_dump(exclude_unset=True)
+
+    # Normalize blank strings from form payloads into None so nullable
+    # columns and enums do not receive invalid empty-string values.
+    for field, value in list(update_dict.items()):
+        if isinstance(value, str) and value.strip() == "":
+            update_dict[field] = None
+
+    # Pydantic already validates enum-like values on the API boundary, but
+    # this extra guard keeps patch updates resilient when the frontend sends
+    # raw form state.
+    for enum_field in ("initial_severity", "priority", "status"):
+        if enum_field in update_dict and update_dict[enum_field] is not None:
+            update_dict[enum_field] = str(update_dict[enum_field])
     
     # Dynamically update only the provided fields
     for field, value in update_dict.items():

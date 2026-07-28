@@ -56,6 +56,7 @@ async def chat_with_ai(
         "user_input": request.message,
         "document_text": None,  # Set if frontend sends extracted doc text
         "complaint_id": complaint_id,
+        "current_complaint": request.current_complaint.model_dump() if request.current_complaint else None,
         "intent": None,
         "extracted_complaint": None,
         "risk_assessment": None,
@@ -83,4 +84,6 @@ async def chat_with_ai(
         action=result.get("action", "none"),
         extracted_complaint=result.get("extracted_complaint"),
         saved_complaint=saved_complaint,
+        updated_complaint=saved_complaint if result.get("action") == "update" else None,
+        complaint_id=saved_complaint.id if saved_complaint else result.get("complaint_id"),
     )

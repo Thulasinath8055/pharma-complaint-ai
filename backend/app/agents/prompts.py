@@ -76,6 +76,9 @@ RULES:
 2. If the message contains corrections like "sorry", "actually", "the correct", "update" → update_complaint.
 3. If the message is just a greeting or question → general_chat.
 4. If the user pasted a long document or email → extract_document.
+5. If complaint_id or current_complaint is present and the user is correcting an existing complaint, prefer update_complaint.
+6. For short correction messages like "the batch number is BMX24602", classify as update_complaint even if the message is very short.
+7. If the user is clearly correcting one field, do not reclassify the entire complaint as a new complaint.
 
 Also extract any complaint ID mentioned (e.g., "complaint 5", "#123", "id 42").
 """

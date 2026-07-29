@@ -45,15 +45,15 @@ The AI Co-Pilot:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                              FRONTEND (React + Redux)                        │
+│                              FRONTEND (React + Redux)                       | 
 │  ┌─────────────────────────┐    ┌─────────────────────────────────────────┐ │
-│  │   Log Complaint Form    │◄───│         AI Co-Pilot Assistant          │ │
-│  │  (Left Panel — Redux)   │    │   (Right Panel — Chat & File Upload)   │ │
-│  │                         │    │                                         │ │
-│  │  • Product Details      │    │  • Natural Language Input              │ │
-│  │  • Batch Information    │    │  • Drag & Drop PDF/DOCX/TXT          │ │
-│  │  • Complaint Details    │    │  • Real-time Extraction Progress     │ │
-│  │  • AI Risk Assessment   │    │  • Chat History                       │ │
+│  │   Log Complaint Form    │◄───│         AI Co-Pilot Assistant           | |
+│  │  (Left Panel — Redux)   │    │   (Right Panel — Chat & File Upload)    | |
+│  │                         │    │                                         | |
+│  │  • Product Details      │    │  • Natural Language Input               | |
+│  │  • Batch Information    │    │  • Drag & Drop PDF/DOCX/TXT             | |
+│  │  • Complaint Details    │    │  • Real-time Extraction Progress        | |
+│  │  • AI Risk Assessment   │    │  • Chat History                         | |
 │  └─────────────────────────┘    └─────────────────────────────────────────┘ │
 │                              │                                              │
 │                              ▼                                              │
@@ -62,45 +62,45 @@ The AI Co-Pilot:
                                          │
                                          ▼ HTTP/JSON
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           BACKEND (FastAPI + Async)                          │
-│                                                                              │
-│   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────┐ │
-│   │  /complaints │    │    /chat     │    │   /upload    │    │ /health  │ │
-│   │   (CRUD)     │    │  (AI Agent)  │    │ (Documents)  │    │ (Status) │ │
-│   └──────┬───────┘    └──────┬───────┘    └──────┬───────┘    └──────────┘ │
-│          │                   │                    │                          │
-│          └───────────────────┬┴────────────────────┘                          │
+│                           BACKEND (FastAPI + Async)                         │
+│                                                                             │
+│   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────┐  │
+│   │  /complaints │    │    /chat     │    │   /upload    │    │ /health  │  │
+│   │   (CRUD)     │    │  (AI Agent)  │    │ (Documents)  │    │ (Status) │  │
+│   └──────┬───────┘    └──────┬───────┘    └──────┬───────┘    └──────────┘  │
+│          │                   │                    │                         │
+│          └───────────────────┬┴────────────────────┘                        │
 │                              ▼                                              │
-│   ┌─────────────────────────────────────────────────────────────────────┐  │
-│   │              SERVICE LAYER (Business Logic & Validation)             │  │
-│   │   • Complaint CRUD Operations    • Pydantic Schema Validation       │  │
-│   │   • Partial Update Merging       • Defensive Date/Number Parsing    │  │
-│   └─────────────────────────────────────────────────────────────────────┘  │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │              SERVICE LAYER (Business Logic & Validation)            |   |
+│   │   • Complaint CRUD Operations    • Pydantic Schema Validation       │   │
+│   │   • Partial Update Merging       • Defensive Date/Number Parsing    │   │
+│   └─────────────────────────────────────────────────────────────────────┘   │
 │                              │                                              │
 │                              ▼                                              │
-│   ┌─────────────────────────────────────────────────────────────────────┐  │
-│   │              LANGGRAPH AI AGENT (Stateful Workflow Graph)            │  │
-│   │                                                                      │  │
-│   │   ┌─────────────┐     ┌─────────────┐     ┌─────────────────────┐  │  │
-│   │   │   START     │────►│   EXTRACT   │────►│       REPLY         │  │  │
-│   │   │             │     │   NODE      │     │       NODE          │  │  │
-│   │   └─────────────┘     │  (Groq LLM) │     │  (Groq LLM)         │  │  │
-│   │                       │             │     │                     │  │  │
-│   │                       │ • Intent    │     │ • Friendly Response │  │  │
-│   │                       │   Detection │     │ • Confirmation      │  │  │
-│   │                       │ • Field     │     │ • Next Steps        │  │  │
-│   │                       │   Extraction│     └─────────────────────┘  │  │
-│   │                       │ • Risk      │              │                  │  │
-│   │                       │   Assessment│              ▼                  │  │
-│   │                       └─────────────┘           END                 │  │
-│   └─────────────────────────────────────────────────────────────────────┘  │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │              LANGGRAPH AI AGENT (Stateful Workflow Graph)           |   |
+│   │                                                                     |   |
+│   │   ┌─────────────┐     ┌─────────────┐     ┌─────────────────────┐   |   |
+│   │   │   START     │────►│   EXTRACT   │────►│       REPLY         │   |   |
+│   │   │             │     │   NODE      │     │       NODE          │   |   |
+│   │   └─────────────┘     │  (Groq LLM) │     │  (Groq LLM)         │   |   |
+│   │                       │             │     │                     │   |   |
+│   │                       │ • Intent    │     │ • Friendly Response │   |   |
+│   │                       │   Detection │     │ • Confirmation      │   |   |
+│   │                       │ • Field     │     │ • Next Steps        │   |   |
+│   │                       │   Extraction│     └─────────────────────┘   |   |
+│   │                       │ • Risk      │              │                |   |
+│   │                       │   Assessment│              ▼                |   |
+│   │                       └─────────────┘           END                 │   |
+│   └─────────────────────────────────────────────────────────────────────┘   |
 │                              │                                              │
 │                              ▼                                              │
-│   ┌─────────────────────────────────────────────────────────────────────┐  │
-│   │              DATA LAYER (SQLAlchemy 2.0 + Async PostgreSQL)        │  │
-│   │   • Asyncpg Driver    • Connection Pooling    • Enum Constraints    │  │
-│   │   • Indexed Columns   • Audit Trail (source_text)                 │  │
-│   └─────────────────────────────────────────────────────────────────────┘  │
+│   ┌─────────────────────────────────────────────────────────────────────┐   |
+│   │              DATA LAYER (SQLAlchemy 2.0 + Async PostgreSQL)         |   |
+│   │   • Asyncpg Driver    • Connection Pooling    • Enum Constraints    |   |
+│   │   • Indexed Columns   • Audit Trail (source_text)                   |   |
+│   └─────────────────────────────────────────────────────────────────────┘   |
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
